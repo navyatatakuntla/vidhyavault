@@ -1,0 +1,21 @@
+[build]
+  # For production build on Netlify
+  command = "npm install && cd frontend && npm install && npm run build"
+  publish = "frontend/dist"
+
+[dev]
+  # Dev configuration - run from frontend directory where vite runs
+  autoLaunch = false
+
+[build.environment]
+  NODE_VERSION = "18"
+
+[functions]
+  directory    = "netlify/functions"
+  node_bundler = "esbuild"
+
+# ── SPA fallback — all other routes go to index.html ─────────────────────
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200
